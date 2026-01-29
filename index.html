@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andreluchichichi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff8fa3;
+            --dark-red: #800f2f;
+            --bg-color: #fff0f3;
+            --white: #ffffff;
+            --modal-bg: rgba(0, 0, 0, 0.7);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--dark-red);
+            overflow-y: auto; 
+            overflow-x: hidden;
+        }
+
+        .bg-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            background-color: rgba(255, 77, 109, 0.3);
+            display: inline-block;
+            height: 20px; width: 20px;
+            transform: rotate(-45deg);
+            animation: float 8s infinite ease-in;
+        }
+        .heart:before, .heart:after {
+            content: "";
+            background-color: inherit;
+            border-radius: 50%;
+            height: 20px; width: 20px;
+            position: absolute;
+        }
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { left: 10px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(-45deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(-45deg); opacity: 0; }
+        }
+
+        .container {
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            z-index: 1;
+            margin: 60px 0;
+            flex: 1;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            color: #c9184a;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .subtitle { font-size: 1.1rem; margin-bottom: 35px; font-weight: 500; }
+
+        .buttons-grid { display: flex; flex-direction: column; gap: 15px; }
+
+        button {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            padding: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-red);
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(128, 15, 47, 0.1);
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .amor-pdf-link {
+            display: block;
+            margin-top: -5px; /* Lo pega visualmente al botón de arriba */
+            padding: 10px;
+            font-size: 0.85rem;
+            color: #ff4d6d;
+            text-decoration: none;
+            font-weight: 600;
+            font-style: italic;
+            transition: 0.3s;
+            animation: softPulse 2s infinite;
+        }
+
+        .amor-pdf-link:hover {
+            color: var(--dark-red);
+            text-decoration: underline;
+        }
+
+        @keyframes softPulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        button:active { transform: scale(0.95); background-color: var(--primary); color: white; }
+
+        .special-btn { background: #ff4d6d; color: white; border: none; margin-top: 10px; }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--modal-bg);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+.special-btn {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    margin-top: 10px;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 3px solid var(--primary);
+            animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #4a061e;
+            margin-bottom: 25px;
+        }
+
+        .quote-author {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #ff4d6d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .close-btn {
+            background: var(--dark-red);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            margin-top: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        /* Línea divisoria elegante */
+.amor-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0 15px 0; /* Espacio arriba y abajo */
+    color: var(--primary);
+    opacity: 0.6;
+}
+
+.amor-separator::before, .amor-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--primary);
+}
+
+.amor-separator span {
+    padding: 0 10px;
+    font-size: 1.2rem;
+}
+
+/* El link de descarga */
+.amor-pdf-link {
+    display: block;
+    padding: 12px;
+    font-size: 0.9rem;
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: 600;
+    font-style: italic;
+    transition: 0.3s;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+    border: 1px solid transparent;
+}
+
+.amor-pdf-link:hover {
+    background: var(--white);
+    border: 1px solid var(--primary);
+    color: var(--dark-red);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 143, 163, 0.2);
+}
+
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="heart-container"></div>
+
+    <div class="container">
+        <h1>Andreluchi ❤️</h1>
+        <p class="subtitle">¿Cómo te sientes hoy?</p>
+
+        <div class="buttons-grid">
+            <button onclick="openModal('feliz')">Feliz </button>
+            <button onclick="openModal('enojada')">Molesta </button>
+            <button onclick="openModal('triste')">Triste </button>
+            <button class="special-btn" onclick="openModal('amor')">Frases de amor 💌</button>
+            
+<div class="amor-separator"><span>❤</span></div>
+
+<a href="Cómo me enamoré de nuevo.pdf" download="Para mi shipishipi.pdf" class="amor-pdf-link">
+                    Descargar: ¿Cómo me enamoré de nuevo? (PDF) 
+            </a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <p class="quote-text" id="modal-text">...</p>
+            <span class="quote-author" id="modal-author">...</span>
+            <br>
+            <button class="close-btn" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        const masterQuotes = {
+            feliz: [
+                { text: "A veces tu alegría es la fuente de tu sonrisa, pero a veces tu sonrisa es la fuente de tu alegría.", author: "Thich Nhat Hanh" },
+                { text: "Estar contigo es como tener un domingo eterno.", author: "Tu novio" },
+                { text: "La felicidad no es un destino, es la compañía. Gracias por estar a mi lado.", author: "Tu novio" },
+                { text: "La felicidad es un estado de gracia que solo conozco cuando te veo.", author: "Isabel Allende" },
+                { text: "Cuando uno es feliz, el mundo parece dibujado por uno mismo.", author: "Jorge Luis Borges" },
+                { text: "Cada vez que sonríes, me confirmas que elegí el mejor camino del mundo: el que lleva a ti.", author: "Tu novio" },
+                { text: "Tu sonrisa es el mejor diseño de esta página.", author: "Tu novio" },
+                { text: "Si el corazón se aburre de querer, ¿para qué sirve?", author: "Mario Benedetti" },
+                { text: "Contigo la vida tiene colores que no sabía que existían.", author: "Tu novio" },
+                { text: "Ser feliz es reconocer que la vida vale la pena, a pesar de todos los desafíos.", author: "Augusto Cury" },
+                { text: "Si tú estás feliz, mi mundo está en orden.", author: "Tu novio" },
+                { text: "Eres lo más bonito de mi realidad.", author: "Tu novio" },
+                { text: "Eres el motivo por el cual siempre quiero verte feliz.", author: "Tu novio" },
+                { text: "Me haces feliz con el simple hecho de existir.", author: "Tu novio" },
+                { text: "Eres mi lugar favorito en el mundo.", author: "Tu novio" },
+                { text: "Tu felicidad es el regalo más grande que puedo recibir.", author: "Tu novio" },
+                { text: "Estar feliz te hace ver más hermosa de lo normal.", author: "Tu novio" },
+                { text: "Eres la razón por la que creo en las cosas buenas.", author: "Tu novio" },
+                { text: "Eres la luz que da vida a mis días.", author: "Tu novio" },
+                { text: "No sé si existe la felicidad completa, pero yo soy completamente feliz estando a tu lado.", author: "Tu novio" },
+                { text: "Contigo quiero una historia sin final.", author: "Tu novio" },
+                { text: "Te amo no por lo que tienes, sino por lo que me haces sentir.", author: "Tu novio" },
+                { text: "Eres la historia más bonita que el destino escribió en mi vida.", author: "Tu novio" },
+                { text: "Eres mi mejor amiga, el amor de mi vida, mi todo.", author: "Tu novio" },
+                { text: "Que lo que tenga que pasar, pase contigo.", author: "Tu novio" },
+                { text: "Si me dieran tres deseos, tres veces te pediría a ti.", author: "Tu novio" },
+                { text: "Te mereces todo lo mejor del mundo.", author: "Tu novio" },
+                { text: "Andábamos sin buscarnos, pero sabiendo que andábamos para encontrarnos.", author: "Julio Cortázar" },
+                { text: "Amar no es mirarse el uno al otro; es mirar juntos en la misma dirección.", author: "Antoine de Saint-Exupéry" },
+                { text: "La felicidad se diseña para el presente.", author: "Jim Rohn" },
+                { text: "La felicidad es solo real cuando se comparte.", author: "Into the Wild" },
+                { text: "Ahora mismo soy feliz porque te tengo a ti.", author: "Groundhog Day" },
+                { text: "Tu sonrisa es la fuente de tu alegría.", author: "Thich Nhat Hanh" },
+                { text: "Para ser feliz, uno debe ser capaz de ignorar muchas cosas.", author: "Robert Louis Stevenson" },
+                { text: "No hay medicina que cure lo que no cura la felicidad.", author: "Gabriel García Márquez" },
+                { text: "Un corazón alegre vive más tiempo.", author: "William Shakespeare" },
+                { text: "Solo hay una felicidad en esta vida: amar y ser amado.", author: "George Sand" },
+                { text: "El propósito de nuestras vidas es ser felices.", author: "Dalai Lama" },
+                { text: "La vida se mueve muy rápido. Si no te detienes a mirar, podrías perdértela.", author: "Ferris Bueller" },
+                
+
+{ text: "Cada vez que te ríes, el mundo entero se ilumina un poquito más.", author: "Tu novio" },
+
+{ text: "La felicidad es lo que te hace bonita. Punto.", author: "Drew Barrymore" },
+
+{ text: "Eres el 'claro que sí' en un mundo lleno de dudas.", author: "Tu novio" },
+
+{ text: "Sueña como si fueras a vivir para siempre, vive como si fueras a morir hoy.", author: "James Dean" },
+
+{ text: "La vida es un regalo y no pienso desperdiciarla, mucho menos si es contigo.", author: "Leonardo DiCaprio" },
+
+{ text: "He descubierto que si amas la vida, la vida te amará a ti también.", author: "Arthur Rubinstein" },
+
+{ text: "Tu felicidad es mi proyecto favorito de todos los días.", author: "Tu novio" },
+
+{ text: "Cuando sonríes, el mundo entero sonríe contigo.", author: "Julia Roberts" },
+
+{ text: "Mi felicidad consiste en apreciar lo que tengo, y lo que tengo eres tú.", author: "Leon Tolstói" },
+
+{ text: "No hay mejor plan que verte feliz y saber que yo tengo algo que ver con eso.", author: "Tu novio" }
+            ],
+            enojada: [
+                { text: "Tu novio te ama muchote, no estés molesta, te amo con mi vida.", author: "Tu novio" },
+                
+                { text: "El amor es paciente, no guarda rencor. Aquí te espero.", author: "San Pablo" },
+                { text: "Si el mundo te hace enojar, ven a mi pecho que es zona de paz.", author: "Tu novio" },
+                { text: "No dejes que una nube tape todo tu cielo.", author: "Anónimo" },
+                { text: "Incluso en el silencio del enojo, te sigo eligiendo.", author: "Tu novio" },
+                { text: "Enojarse es humano, perdonar es divino.", author: "Anónimo" },
+                { text: "Dame un minuto para abrazar tu enojo hasta que se convierta en suspiro.", author: "Tu novio" },
+                { text: "Acuérdate que te di la pechuga de pollo en el Yangtze sin ser nada.", author: "Tu novio" },
+                { text: "El perdón es una decisión, no un sentimiento, porque no tiene que ver con la emoción.", author: "Carrie Fisher" },
+                { text: "En tu caos veo magia.", author: "Tu novio" },
+                { text: "Cuando nos casemos te voy a quitar la cobija por esto.", author: "Tu novio" },
+                { text: "No importa lo que dije cuando estaba asustado, no me muevo de tu lado.", author: "Ben Affleck" },
+                { text: "El perdón es una virtud de los valientes.", author: "Indira Gandhi" },
+                { text: "La gente que se quiere de verdad se pelea de verdad.", author: "Mila Kunis" },
+                { text: "Solo soy un chico pidiéndole a una chica que lo perdone.", author: "Julia Roberts" },
+                { text: "Prefiero discutir contigo que besar a cualquier otra persona.", author: "The Wedding Date" },
+                { text: "No pretendo que se te pase rápido, solo quiero que sepas que te acompaño en lo que sientas.", author: "Tu novio" },
+
+{ text: "Incluso cuando estás enojada, mi amor por ti no cambia ni un poquito.", author: "Tu novio" },
+{ text: "Te amo incluso cuando tienes mil razones para estar molesta conmigo; no me rindo contigo nunca.", author: "Tu novio" },
+
+{ text: "El perdón es la forma final del amor.", author: "Reinhold Niebuhr" },
+
+{ text: "Prefiero pelear contigo el resto de mi vida que tratar de ser feliz con cualquier otra persona y nunca serlo.", author: "The Wedding Date" },
+
+{ text: "Si necesitas espacio, te lo doy. Si necesitas un abrazo y silencio, aquí lo tienes.", author: "Tu novio" },
+{ text: "El amor no es cuando no hay conflictos, sino cuando somos capaces de superarlos juntos.", author: "Tu novio" },
+
+{ text: "Para ser grandes, primero debemos aprender a perdonar lo pequeño.", author: "Oscar Wilde" },
+{ text: "El éxito de una relación no es nunca pelear, sino saber volver siempre al abrazo.", author: "Will Smith" },
+{ text: "Eres hermosa hasta cuando frunces el ceño, pero espero que pronto encuentres paz.", author: "Tu novio" },
+
+{ text: "El enojo pasa, pero nosotros nos quedamos. No dejes que este momento nos opaque.", author: "Tu novio" },
+
+{ text: "Si hay algo que pueda hacer para que tu carga sea más ligera, solo dímelo.", author: "Tu novio" },
+
+{ text: "No me asusta tu mal humor; me importa tu bienestar. Tómate tu tiempo.", author: "Tu novio" },
+
+{ text: "Recuerda que somos tú y yo contra el problema, no tú contra mí.", author: "Tu novio" },
+
+{ text: "No quiero que nos necesitemos, quiero que nos elijamos, incluso en los días malos.", author: "Audrey Hepburn" },
+
+{ text: "El amor es una palabra muy débil para lo que siento por ti, aunque estés molesta.", author: "Woody Allen" },
+
+{ text: "Tú y yo somos un equipo, y un equipo no se rinde por una tormenta.", author: "Grey's Anatomy" },
+
+{ text: "Incluso cuando estoy enojado contigo, no puedo pasar ni un segundo sin quererte.", author: "Will Smith" },
+
+{ text: "Te amo cuando tienes frío, cuando tienes calor y sí, también cuando me miras feo.", author: "When Harry Met Sally" },
+
+{ text: "No va a ser fácil, pero quiero hacerlo porque te quiero a ti.", author: "Ryan Gosling" },
+
+{ text: "Lo siento por ser un idiota a veces, pero soy un idiota que te ama locamente.", author: "Adam Sandler" },
+
+{ text: "No trates de ser perfecta, solo trata de ser mía, incluso en tus días de mal humor.", author: "Heath Ledger" },
+
+{ text: "El amor no es solo mirarse, es perdonarse el uno al otro mil veces.", author: "Antoine de Saint-Exupéry" },
+
+{ text: "El conflicto es parte de la intimidad. No me asusta mientras estemos juntos.", author: "Hugh Jackman" },
+
+{ text: "Nadie dijo que fuera fácil, pero te prometo que valdrá la pena.", author: "Chris Hemsworth" },
+
+{ text: "Si pudiera retroceder el tiempo y no decir esa tontería, lo haría mil veces.", author: "Tu novio" },
+
+{ text: "Tu enojo me duele porque solo quiero verte sonreír, pero entiendo tus razones.", author: "Tu novio" },
+
+{ text: "Perdón por no ser perfecto, pero te juro que mi amor por ti sí lo es.", author: "Tu novio" },
+
+{ text: "Te ves bien bonita cuando te enojas, pero te ves preciosa cuando me perdonas.", author: "Tu novio" },
+
+{ text: "Si el orgullo nos separa, que el amor nos vuelva a juntar.", author: "Anónimo" },
+
+{ text: "No hay discusión que pueda borrar todo lo que hemos construido.", author: "Tu novio" },
+{ text: "Eres mi persona favorita, incluso cuando estás molesta.", author: "Tu novio" },
+
+
+            ],
+            triste: [
+                { text: "Te amo enojada, te amo triste, y te amaré siempre.", author: "Tu novio" },
+                { text: "Seré quien seque tus lágrimas.", author: "Tu novio" },
+                { text: "La tristeza es un muro entre dos jardines.", author: "Khalil Gibran" },
+                { text: "Llorar limpia el alma, pero mis manos limpiarán tus mejillas.", author: "Tu novio" },
+                { text: "Nunca estarás sola en tus peores momentos.", author: "Tu novio" },
+                { text: "Mañana será un día mejor, Andreluchi.", author: "Tu novio" },
+                { text: "Ojalá pudiera quitarte lo que te está doliendo.", author: "Tu novio" },
+                { text: "Está bien no estar bien. Tómate tu tiempo.", author: "Tu novio" },
+                { text: "Te amo más en los días en los que ni tú misma te quieres.", author: "Tu novio" },
+                { text: "Si tú saltas, yo salto, ¿recuerdas?", author: "Titanic" },
+                { text: "No tienes que ser fuerte todo el tiempo. Aquí estoy.", author: "Tu novio" },
+                { text: "Si el mundo pesa, mi pecho es tu refugio.", author: "Tu novio" },
+                { text: "Llorar no es debilidad, es haber sido fuerte mucho tiempo.", author: "Anne Hathaway" },
+                { text: "Tómate tu tiempo. El alma no tiene prisa para sanar.", author: "Meryl Streep" },
+                { text: "Si hoy no puedes levantarte, yo me acostaré en el suelo contigo.", author: "Anónimo" },
+                { text: "Todo va a estar bien al final. Si no está bien, no es el final.", author: "John Lennon" },
+                
+{ text: "Si sientes que el camino está oscuro, yo seré la luz que te guíe a casa.", author: "Tu novio" },
+{ text: "Si lloras por el sol, las lágrimas te impedirán ver las estrellas.", author: "Tagore" },
+
+{ text: "Para mi corazón basta tu pecho, para tu libertad bastan mis alas.", author: "Pablo Neruda" },
+
+{ text: "No estás sola en esto, nunca lo estarás mientras yo respire.", author: "Tu novio" },
+
+{ text: "Toda aventura requiere un primer paso, y el nuestro hoy es dejar que esto pase.", author: "Alice in Wonderland" },
+
+{ text: "Lo más grande que te puede suceder es que ames y seas correspondido.", author: "Moulin Rouge" },
+
+{ text: "Nuestras vidas se definen por las oportunidades, incluso las que perdemos.", author: "Brad Pitt" },
+
+{ text: "No dejes que nadie te haga sentir que no mereces lo que quieres.", author: "Heath Ledger" },
+
+{ text: "A veces el camino correcto no es el más fácil. Llora, yo te espero.", author: "Pocahontas" },
+
+{ text: "Sé que ahora duele, pero la alegría viene por la mañana. Te amo mi niña .", author: "Morgan Freeman" },
+
+{ text: "No importa lo que pase, siempre voy a ser tu lugar seguro. No lo olvides.", author: "Tu novio" },
+
+{ text: "Me gustaría ser tu superhéroe y sanarte completamente.", author: "Tu novio" },
+
+{ text: "Nunca tuve la necesidad de cuidar tanto a alguien como a ti.", author: "Tu novio" },
+
+{ text: "Estoy orgulloso de lo que haces y de quién eres, mi niña hermosa.", author: "Tu novio" },
+
+{ text: "Prefiero que llores en mis brazos que saber que sufres en silencio.", author: "Tu novio" },
+
+{ text: "Arrancaría el dolor de tu corazón para ponerlo en el mío.", author: "Tu novio" },
+
+{ text: "Mi shipishipi, no dejes que los problemas apaguen lo bonito que hay en ti.", author: "Tu novio" },
+
+{ text: "Incluso en el día más gris, recuerda que eres la razón por la que yo sonrío.", author: "Tu novio" },
+
+{ text: "Detrás de cada nube hay otro sol. No dejes de mirar hacia arriba.", author: "Judy Garland" },
+
+{ text: "A veces tienes que caer antes de poder volar. Yo seré tu red.", author: "Denzel Washington" },
+
+{ text: "Ningún invierno dura para siempre.", author: "Hal Borland" },
+
+{ text: "Eres suficiente. Estás haciendo un gran trabajo, amor.", author: "Tu novio" },
+
+{ text: "Lo que parece el final, a menudo es solo el comienzo de algo mejor.", author: "Lao Tzu" },
+
+{ text: "Solo en la oscuridad puedes ver las estrellas. Tú eres la mía.", author: "Martin Luther King Jr." },
+
+{ text: "Si el mundo se vuelve muy pesado, cierra los ojos y búscame en tu corazón.", author: "Tu novio" },
+
+{ text: "Llorar es un acto de valentía, significa que sientes.", author: "Tu novio" },
+
+{ text: "No permitas que un mal día te haga creer que tienes una mala vida.", author: "Tu novio" },
+
+{ text: "Si te sientes perdida, búscame. Yo siempre te encontraré.", author: "Tu novio" },
+
+{ text: "Tu tristeza no me asusta, me importa. Me quedaré aquí contigo.", author: "Tu novio" },
+
+{ text: "Eres más fuerte de lo que crees y más amada de lo que imaginas.", author: "Tu novio" },
+
+{ text: "Tómate un respiro. Eres increíble tal como eres.", author: "Tu novio" },
+
+{ text: "Te amo en todas tus versiones, especialmente en esta.", author: "Tu novio" },
+{ text: "No importa lo lento que vayas, siempre y cuando no te detengas.", author: "Confucio" },
+
+{ text: "El éxito es ir de fracaso en fracaso sin perder el entusiasmo.", author: "Winston Churchill" },
+
+{ text: "Cree que puedes y ya habrás recorrido la mitad del camino.", author: "Theodore Roosevelt" },
+
+{ text: "La única forma de hacer un gran trabajo es amar lo que haces. Mantente fuerte.", author: "Steve Jobs" }
+            ],
+            amor: [
+
+  { text: "Andábamos sin buscarnos para encontrarnos.", author: "Julio Cortázar" },
+  { text: "Usted es la mujer que yo elegiría si volviera a nacer.", author: "Gabriel García Márquez" },
+  { text: "Duda que sean fuego las estrellas, duda que el sol se mueva, duda que la verdad sea mentira, pero no dudes jamás de que te amo.", author: "William Shakespeare" },
+  { text: "He venido aquí para declarar que mi corazón es tuyo.", author: "Jane Austen" },
+  { text: "Tú me haces querer ser un hombre mejor.", author: "Jack Nicholson (As Good as It Gets)" },
+  { text: "Para mí, eres perfecta.", author: "Love Actually" },
+  { text: "Cruzaría océanos de tiempo para encontrarte.", author: "Bram Stoker" },
+  { text: "Haces que mi mundo sea mejor solo por estar en él.", author: "As Good as It Gets" },
+  { text: "Si tú me recuerdas, no me importa que el resto del mundo me olvide.", author: "Haruki Murakami" },
+  { text: "Te quiero como para leerte cada noche, línea tras línea, beso tras beso.", author: "Mario Benedetti" },
+  { text: "Si nada nos salva de la muerte, al menos que el amor nos salve de la vida.", author: "Pablo Neruda" },
+  { text: "Ven a dormir conmigo: no haremos el amor, él nos hará.", author: "Julio Cortázar" },
+  { text: "Mi táctica es mirarte, aprender cómo sos, quererte como sos.", author: "Mario Benedetti" },
+  { text: "Estar contigo es la única forma que tengo de ser yo mismo.", author: "Tu novio" },
+  { text: "Dicen que cuando conoces al amor de tu vida, el tiempo se detiene. Y es verdad.", author: "Big Fish" },
+  { text: "Prefiero vivir una vida contigo que pasar el resto de las edades sin ti.", author: "Arwen (The Lord of the Rings)" },
+  { text: "Nací para encontrarte, y te encontré para amarte.", author: "Tu novio" },
+  { text: "Prometo amarte apasionadamente, en todas las formas, ahora y para siempre.", author: "The Vow" },
+  { text: "Si pudiera pedir una sola cosa, sería verte despertar cada mañana.", author: "50 First Dates" },
+  { text: "No será fácil, será muy difícil. Pero quiero hacerlo porque te quiero a ti.", author: "The Notebook" },
+  { text: "Parece que todo lo que he hecho en mi vida me ha traído directamente a ti.", author: "The Bridges of Madison County" },
+  { text: "Tú deberías ser besada a diario, a cada hora, a cada minuto.", author: "The Lucky One" },
+  { text: "Me enamoré de ti estando juntos, y más aún estando separados.", author: "Nicholas Sparks" },
+  { text: "No importa si no son perfectos, mientras sean perfectos el uno para el otro.", author: "Good Will Hunting" },
+  { text: "Haces que cada día valga la pena, simplemente por existir.", author: "Tu novio" },
+  { text: "Te amo por encima de todo lo que no vemos y lo que no sabemos.", author: "Federico García Lorca" },
+  { text: "Eres mi hoy y todos mis mañanas.", author: "Leo Christopher" },
+  { text: "Si sé lo que es el amor, es gracias a ti.", author: "Hermann Hesse" },
+  { text: "Te amo no solo por lo que eres, sino por lo que soy cuando estoy contigo.", author: "Elizabeth Barrett Browning" },
+  { text: "El amor no tiene cura, pero es la única cura para todos los males.", author: "Leonard Cohen" },
+  { text: "Eres la respuesta a todas las oraciones que he hecho.", author: "Nicholas Sparks" },
+  { text: "Prefiero un minuto a tu lado que una eternidad sin ti.", author: "Tu novio" },
+  { text: "Tu amor es el regalo más grande que la vida me ha dado.", author: "Tu novio" },
+  { text: "Amo cómo me miras, como si fuera el único hombre en el mundo.", author: "Tu novio" },
+  { text: "Eres mi refugio, mi hogar y mi mayor aventura.", author: "Tu novio" },
+  { text: "No hay lugar en el mundo donde me sienta más seguro que en tus brazos.", author: "Tu novio" },
+  { text: "Eres la dueña de cada uno de mis pensamientos felices.", author: "Tu novio" },
+  { text: "Te elegiría a ti una y mil veces más, sin pensarlo.", author: "Tu novio" },
+  { text: "Amarte es tan fácil como respirar, y tan necesario como el aire.", author: "Tu novio" },
+  { text: "Gracias por enseñarme lo que realmente significa amar a alguien.", author: "Tu novio" },
+  { text: "Eres el sueño del que nunca quiero despertar.", author: "Tu novio" },
+  { text: "Mi vida no estaba completa hasta que apareciste tú.", author: "Tu novio" },
+  { text: "Eres mi sol, mi luna y todas mis estrellas.", author: "E.E. Cummings" },
+  { text: "Si el amor fuera un lenguaje, tú serías mi poema favorito.", author: "Tu novio" },
+  { text: "No te amo con el corazón porque el corazón se detiene; te amo con el alma porque es eterna.", author: "Anónimo" },
+  { text: "Eres la casualidad más bonita que me ha pasado.", author: "Tu novio" },
+  { text: "Contigo el paraíso no es un lugar, es un momento.", author: "Tu novio" },
+  { text: "Eres mi presente, mi futuro y lo mejor de mi pasado.", author: "Tu novio" },
+  { text: "Te amo más de lo que las palabras pueden expresar, Andreluchi.", author: "Tu novio" },
+  { text: "El mejor tipo de amor es el que despierta el alma y nos hace aspirar a más, nos enciende el corazón y nos trae paz a la mente.", author: "Ryan Gosling (The Notebook)" },
+  { text: "Estar contigo o no estar contigo es la medida de mi tiempo.", author: "Jorge Luis Borges" },
+  { text: "De lo que sea que nuestras almas estén hechas, la suya y la mía son lo mismo.", author: "Emily Brontë" },
+  { text: "El amor no consiste en mirar el uno al otro, sino en mirar juntos en la misma dirección.", author: "Antoine de Saint-Exupéry" },
+  { text: "La felicidad suprema de la vida es tener la convicción de que somos amados.", author: "Victor Hugo" },
+  { text: "Te amo para amar y no para ser amado, puesto que nada me complace tanto como verte a ti feliz.", author: "George Sand" },
+  { text: "Cuando te das cuenta de que quieres pasar el resto de tu vida con alguien, quieres que empiece lo antes posible.", author: "When Harry Met Sally" },
+  { text: "Usted me ha hechizado en cuerpo y alma y la amo, la amo, la amo.", author: "Orgullo y Prejuicio" },
+  { text: "Solo en las misteriosas ecuaciones del amor puede encontrarse cualquier razón lógica.", author: "A Beautiful Mind" },
+  { text: "Ganar ese boleto fue lo mejor que me ha pasado en la vida, me trajo a ti.", author: "Titanic" },
+  { text: "Prefiero haber olido su cabello una vez, haber besado su mejilla una vez, que pasar toda la eternidad sin ello.", author: "City of Angels" },
+  { text: "Mientras el mundo no deje de existir y nos volvamos polvo, mi corazón siempre, siempre, buscará el tuyo.", author: "Anónimo" },
+  { text: "Amo tus ojos, pero amo más los míos, porque sin ellos no podría ver los tuyos.", author: "Anónimo" },
+  { text: "Si el universo viera cuánto te amo, le daría vergüenza ser tan pequeño.", author: "Anónimo" },
+  { text: "Para los ojos indicados, siempre serás arte.", author: "Anónimo" },
+  { text: "No sabía a dónde quería llegar, pero al encontrarte supe dónde quería quedarme.", author: "Anónimo" },
+  { text: "Volver a encontrarte fue como escuchar una canción por primera vez y saber que sería mi favorita.", author: "Anónimo" },
+  { text: "No sé cómo describirlo, pero nunca había conocido a alguien que sea igual de hermosa por dentro y por fuera como tú.", author: "Tu novio" },
+  { text: "Lo bonito de la noche es, sin duda, saber que te voy a encontrar; no en mi cama, pero sí en mis sueños.", author: "Anónimo" },
+  { text: "No importa cuántas veces te repita que te amo, siempre te amaré mucho más que eso.", author: "Tu novio" },
+  { text: "Dicen que cuando amas a alguien, incluso si hay un millón de razones para irte, buscas una para quedarte.", author: "Mario Benedetti" },
+  { text: "Si me dieran a elegir una vez más, te elegiría sin pensarlo otra vez.", author: "Tu novio" },
+  { text: "Eres la forma más bonita que ha tenido la vida de pedirme disculpas por todo lo demás.", author: "Anónimo" },
+  { text: "No te quiero para un rato, te quiero para todos los ratos de mi vida.", author: "Tu novio" },
+  { text: "Eres mi hogar, ese lugar donde siempre me siento a salvo.", author: "Tu novio" },
+  { text: "Amo quien soy cuando estoy contigo, porque sacas la mejor versión de mí.", author: "Tu novio" },
+  { text: "Si el mundo se acabara mañana, me gustaría que me encontrara a tu lado.", author: "Tu novio" },
+  { text: "Podría recorrer el mundo entero y sé que siempre terminaría buscándote a ti.", author: "Tu novio" },
+  { text: "Eres el lugar al que siempre quiero volver cuando todo se pone difícil.", author: "Anónimo" },
+  { text: "No eres solo mi pareja, eres mi equipo, mi apoyo y mi felicidad entera.", author: "Tu novio" },
+  { text: "Tengo ganas de un futuro contigo, de esos que duran para siempre.", author: "Tu novio" },
+  { text: "Tú eres mi única razón para seguir vivo, si es que lo estoy.", author: "Edward Cullen (Twilight)" },
+  { text: "Me he enamorado muchas veces, pero siempre de ti.", author: "Anónimo" },
+  { text: "A veces no te necesito a ti, necesito tus besos y el sonido de tu voz.", author: "Tu novio" },
+  { text: "No te amo con el corazón porque el corazón se detiene, te amo con el alma porque es eterna.", author: "Anónimo" },
+  { text: "Si fueras una canción, serías mi melodía favorita para escuchar en bucle.", author: "Tu novio" },
+  { text: "Eres el color que le faltaba a mi mundo en blanco y negro.", author: "Tu novio" },
+  { text: "Nuestro amor no necesita ser perfecto, solo necesita ser real.", author: "Anónimo" },
+  { text: "Estar contigo es como ver el atardecer más bonito todos los días.", author: "Tu novio" },
+  { text: "Tú eres la historia más linda que el destino escribió en mi vida.", author: "Tu novio" },
+  { text: "Te amo no solo por lo que eres, sino por lo que soy cuando estoy cerca de ti.", author: "Gabriel García Márquez" },
+  { text: "No hay distancia que pueda separar lo que un sentimiento tan fuerte ha unido.", author: "Tu novio" },
+  { text: "Eres la dueña de mis sonrisas más sinceras.", author: "Tu novio" },
+  { text: "Prefiero un momento a tu lado que una eternidad sin ti.", author: "Anónimo" },
+  { text: "Si el tiempo me permitiera volver atrás, te buscaría mucho antes.", author: "Tu novio" },
+  { text: "Me encanta que, sin decir nada, me lo dices todo con una mirada.", author: "Tu novio" },
+  { text: "El amor es solo una palabra hasta que alguien llega para darle sentido, y ese alguien eres tú.", author: "Anónimo" },
+  { text: "Eres mi prioridad, mi alegría y mi mejor decisión.", author: "Tu novio" },
+  { text: "Contigo aprendí que el amor no se trata de encontrar a alguien perfecto, sino de aceptar la perfección de lo imperfecto.", author: "Anónimo" },
+  { text: "Gracias por ser mi paz en medio de tanto caos.", author: "Tu novio" },
+ { text: "Te amo hoy, mañana y el resto de mis días.", author: "Tu novio" }
+]
+};
+            
+    
+
+        let availableQuotes = JSON.parse(JSON.stringify(masterQuotes));
+
+        function openModal(category) {
+            if (!availableQuotes[category] || availableQuotes[category].length === 0) {
+                availableQuotes[category] = JSON.parse(JSON.stringify(masterQuotes[category]));
+            }
+            const randomIndex = Math.floor(Math.random() * availableQuotes[category].length);
+            const quote = availableQuotes[category][randomIndex];
+            availableQuotes[category].splice(randomIndex, 1);
+            
+            document.getElementById('modal-text').textContent = `"${quote.text}"`;
+            document.getElementById('modal-author').textContent = quote.author;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        function createHearts() {
+            const container = document.getElementById('heart-container');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+                heart.style.width = heart.style.height = (Math.random() * 15 + 10) + "px";
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+    </script>
+    
+</body>
+</html>
